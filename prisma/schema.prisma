@@ -1,0 +1,64 @@
+// Prisma schema for the Dermatologist Funnel Kit
+// Designed for AWS RDS PostgreSQL — works out of the box once DATABASE_URL is set
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model Order {
+  id                    String      @id @default(cuid())
+  merchantTransactionId String      @unique
+  merchantUserId        String
+
+  // Buyer info
+  buyerName             String
+  buyerEmail            String
+  buyerPhone            String
+  clinicName            String?
+  city                  String?
+
+  // Payment info
+  amount                Int         // amount in paise (₹299 = 29900)
+  currency              String      @default("INR")
+  status                String @default("PENDING")
+
+  // PhonePe response data
+  phonepeTransactionId  String?
+  paymentInstrument     String?     // UPI / CARD / NETBANKING etc.
+  responseCode          String?
+  rawResponse           String?       // store raw PhonePe response for debugging
+
+  // Delivery
+  downloadLink          String?
+  deliveredAt           DateTime?
+
+  // Timestamps
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  paidAt                DateTime?
+
+  @@index([buyerEmail])
+  @@index([buyerPhone])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Optional: store webhook events for audit
+model WebhookEvent {
+  id                    String   @id @default(cuid())
+  merchantTransactionId String?
+  eventType             String
+  payload               String
+  processed             Boolean  @default(false)
+  receivedAt            DateTime @default(now())
+
+  @@index([merchantTransactionId])
+  @@index([receivedAt])
+}

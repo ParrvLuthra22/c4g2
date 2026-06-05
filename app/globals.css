@@ -1,0 +1,374 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── FONTS ── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* Clash Display via CDN */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+  font-display: swap;
+}
+
+:root {
+  --font-clash: 'Clash Display', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+  --c1: #171715;
+  --c2: #222220;
+  --c3: #2c2c2a;
+  --off: #f4f3ef;
+  --teal: #00b49a;
+  --teal2: #00d4b6;
+  --teal3: rgba(0,180,154,0.12);
+  --tealb: rgba(0,180,154,0.28);
+  --red: #ff3d2e;
+  --redb: rgba(255,61,46,0.12);
+  --redbr: rgba(255,61,46,0.28);
+  --gold: #f0c040;
+  --t1: #111110;
+  --t2: #44443f;
+  --t3: #88887f;
+  --ld: rgba(255,255,255,0.84);
+  --ld2: rgba(255,255,255,0.52);
+  --ld3: rgba(255,255,255,0.28);
+  --bd: rgba(255,255,255,0.08);
+  --bl: rgba(0,0,0,0.09);
+
+  /* ── Theme-aware tokens (light default) ── */
+  --page-bg:     #ffffff;
+  --surface:     #f5f4f0;
+  --card-bg:     #ffffff;
+  --card-border: rgba(0,0,0,0.07);
+  --tx-primary:  #111110;
+  --tx-2:        #44443f;
+  --tx-3:        #88887f;
+  --section-border: rgba(0,0,0,0.06);
+  --nav-scrolled-bg: rgba(255,255,255,0.97);
+
+  /* ── Hero (7-reasons) tokens — light ── */
+  --hero-bg:           #f7f6f2;
+  --hero-glow1:        rgba(0,169,143,.09);
+  --hero-glow2:        rgba(0,169,143,.05);
+  --hero-dot:          rgba(0,0,0,.045);
+  --hero-dot-mask:     radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
+  --hero-pre-text:     rgba(17,17,16,.40);
+  --hero-body-text:    rgba(17,17,16,.55);
+  --hero-body-strong:  rgba(17,17,16,.85);
+  --hero-gold:         #c8920a;
+  --hero-proof-text:   rgba(17,17,16,.42);
+  --hero-proof-strong: rgba(17,17,16,.80);
+  --hero-proof-div:    rgba(0,0,0,.08);
+  --hero-proof-stat:   rgba(17,17,16,.28);
+  --hero-proof-border: rgba(0,0,0,.06);
+  --hero-pill-bg:      rgba(0,0,0,.04);
+  --hero-pill-border:  rgba(0,0,0,.09);
+  --hero-pill-text:    rgba(17,17,16,.60);
+  --hero-cta-note:     rgba(17,17,16,.30);
+}
+
+/* ── Dark-mode token overrides ── */
+.dark {
+  --page-bg:     #111110;
+  --surface:     #1a1a18;
+  --card-bg:     #222220;
+  --card-border: rgba(255,255,255,0.08);
+  --tx-primary:  rgba(255,255,255,0.92);
+  --tx-2:        rgba(255,255,255,0.55);
+  --tx-3:        rgba(255,255,255,0.32);
+  --section-border: rgba(255,255,255,0.06);
+  --nav-scrolled-bg: rgba(17,17,16,0.97);
+
+  /* ── Hero (7-reasons) tokens — dark ── */
+  --hero-bg:           #0f0f0e;
+  --hero-glow1:        rgba(0,169,143,.17);
+  --hero-glow2:        rgba(0,169,143,.08);
+  --hero-dot:          rgba(255,255,255,.055);
+  --hero-dot-mask:     radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+  --hero-pre-text:     rgba(255,255,255,.45);
+  --hero-body-text:    rgba(255,255,255,.50);
+  --hero-body-strong:  rgba(255,255,255,.80);
+  --hero-gold:         #f0c040;
+  --hero-proof-text:   rgba(255,255,255,.42);
+  --hero-proof-strong: rgba(255,255,255,.75);
+  --hero-proof-div:    rgba(255,255,255,.10);
+  --hero-proof-stat:   rgba(255,255,255,.28);
+  --hero-proof-border: rgba(255,255,255,.06);
+  --hero-pill-bg:      rgba(255,255,255,.05);
+  --hero-pill-border:  rgba(255,255,255,.09);
+  --hero-pill-text:    rgba(255,255,255,.65);
+  --hero-cta-note:     rgba(255,255,255,.28);
+}
+
+/* ── Color-scheme smooth transition (only when theme switches, not on every animation) ── */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition-property: background-color, border-color, color !important;
+  transition-duration: 220ms !important;
+  transition-timing-function: ease !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-jakarta);
+  background: #ffffff;
+  color: var(--t1);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--c1); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+/* ── SCROLL PROGRESS BAR ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--teal2));
+  transform-origin: left;
+  z-index: 9999;
+  box-shadow: 0 0 8px rgba(0,212,182,0.6);
+}
+
+/* ── TICKER ── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 44px;
+  animation: ticker 35s linear infinite;
+  white-space: nowrap;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+/* ── BLINK DOT ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.12; }
+}
+.dot-blink { animation: blink 2s ease-in-out infinite; }
+
+/* ── GLOW ── */
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.06); }
+}
+.glow-orb { animation: glowPulse 5s ease-in-out infinite; }
+
+/* ── GRADIENT TEXT ── */
+.grad-text {
+  background: linear-gradient(135deg, var(--teal2) 0%, #7fffd4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+/* ── FAQ ACCORDION ── */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-answer.open {
+  max-height: 400px;
+}
+
+/* ── HERO GRID ── */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ── NOISE OVERLAY ── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+/* ── BAR FILL ANIMATION ── */
+@keyframes barFill {
+  from { width: 0%; }
+  to { width: var(--w); }
+}
+.bar-animate {
+  width: 0%;
+  animation: barFill 1.4s ease-out forwards;
+  animation-delay: var(--delay, 0.2s);
+}
+
+/* ── SLOT PULSE ── */
+@keyframes slotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,61,46,0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(255,61,46,0); }
+}
+.slot-pulse { animation: slotPulse 2s ease-in-out infinite; }
+
+/* ── CARD SHINE ── */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255,255,255,0.05) 50%,
+    transparent 100%
+  );
+  transform: skewX(-15deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+.card-shine:hover::before { left: 125%; }
+
+/* ── PIPELINE CARD SLIDE ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pipe-card-anim {
+  animation: slideIn 0.5s ease forwards;
+}
+
+/* ── CTA BUTTON GLOW ── */
+.btn-glow {
+  position: relative;
+}
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal), var(--teal2));
+  z-index: -1;
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 0.3s ease;
+}
+.btn-glow:hover::after { opacity: 0.7; }
+
+/* ═══════════════════════════════════════
+   DERMAKIT SECTION — Additional utilities
+   (used by components/derma-kit/*)
+═══════════════════════════════════════ */
+
+/* DermaKit display font class */
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30, 'WONK' 0;
+  font-feature-settings: 'ss01';
+  letter-spacing: -0.035em;
+}
+
+/* DermaKit breathing glow for hero CTA */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 169, 143, 0.5), 0 10px 32px rgba(0, 169, 143, 0.25); }
+  50% { box-shadow: 0 0 0 12px rgba(0, 169, 143, 0), 0 10px 32px rgba(0, 169, 143, 0.45); }
+}
+.breathe { animation: breathe 2.6s ease-in-out infinite; }
+
+/* DermaKit flip-in card */
+@keyframes flipIn {
+  0% { opacity: 0; transform: perspective(800px) rotateX(-30deg) translateY(10px); }
+  100% { opacity: 1; transform: perspective(800px) rotateX(0) translateY(0); }
+}
+.flip-in { animation: flipIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* DermaKit typing indicator */
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+.typing-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  margin: 0 1px;
+  animation: typing 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* DermaKit countdown timer */
+.timer-cell {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* DermaKit draw line */
+@keyframes drawLine {
+  from { stroke-dashoffset: 100%; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-line {
+  stroke-dasharray: 100%;
+  stroke-dashoffset: 100%;
+  animation: drawLine 2s ease-out forwards;
+}
+
+/* DermaKit hide scrollbar horizontal */
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* DermaKit pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.dot-pulse { animation: pulse-dot 1.5s ease-in-out infinite; }
+
+/* DermaKit grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Safe focus rings */
+*:focus-visible {
+  outline: 2px solid var(--teal2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
