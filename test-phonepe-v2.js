@@ -1,9 +1,9 @@
 const crypto = require('crypto');
 
 async function test() {
-  const merchantId = 'M235DZ7C0R8C7';
-  const clientId = 'M235DZ7C0R8C7_2604171938';
-  const clientSecret = 'OGQ1Y2MxMjktZjAzMS00MzNkLTk2ZmMtMDFmMWU5MjcyMTA3';
+  const merchantId = process.env.PHONEPE_MERCHANT_ID;
+  const clientId = process.env.PHONEPE_CLIENT_ID;
+  const clientSecret = process.env.PHONEPE_CLIENT_SECRET;
   const host = 'https://api-preprod.phonepe.com/apis/pg-sandbox';
   
   const params = new URLSearchParams();

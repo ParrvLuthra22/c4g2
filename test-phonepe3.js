@@ -5,12 +5,12 @@ async function test() {
   const authRes = await fetch(`${host}/v1/oauth/token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'client_id=M235DZ7C0R8C7_2604171938&client_secret=OGQ1Y2MxMjktZjAzMS00MzNkLTk2ZmMtMDFmMWU5MjcyMTA3&grant_type=client_credentials&client_version=1'
+    body: new URLSearchParams({ client_id: process.env.PHONEPE_CLIENT_ID, client_secret: process.env.PHONEPE_CLIENT_SECRET, grant_type: 'client_credentials', client_version: process.env.PHONEPE_CLIENT_VERSION || '1' }).toString()
   });
   const token = (await authRes.json()).access_token;
 
   const payload = {
-    merchantId: 'M235DZ7C0R8C7',
+    merchantId: process.env.PHONEPE_MERCHANT_ID,
     merchantTransactionId: 'TEST' + Date.now(),
     merchantUserId: 'TESTUSER',
     amount: 100,

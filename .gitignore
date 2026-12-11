@@ -86,3 +86,6 @@ coverage/
 *.local
 *.swp
 *.swo
+
+.env*
+!.env.example
